@@ -40,5 +40,5 @@ Honest log of AI assistance used, actual bugs/defects caught during testing and 
 ## Rejected Approaches & Honest Gaps
 - **Host `exec()`/`eval()`:** Rejected; replaced with bounded pure-Python AST interpreter.
 - **Blockchain / external DB:** Rejected for 24-hour scope; SQLite + local SHA-256 hash chain documented as tamper-evident only.
-- **Live Gemini API verification:** Not executed because no `GEMINI_API_KEY` / `.env` is configured in this workspace. Async AI cancellation and fallback provenance were verified using mocked async calls in pytest.
+- **Live Gemini Model Retirement (Caught During Live Verification):** After adding `.env` with a Gemini API key, `gemini-2.0-flash` returned `HTTP 404` (retired) and `gemini-2.5-flash` was unavailable to new users. Queried `/v1beta/models`, switched default to `gemini-3.1-flash-lite` (`HTTP 200`), and verified end-to-end 3-agent collaboration (`task-f5bed64d`: both `analysis_source` and `implementation_source` = `gemini_generated`, `fallback_used=False`, `7/7` tests passed, quality `100.0/100`).
 - **100% Sybil immunity:** Explicitly rejected; independently registered emails colluding slowly on real low-value tasks remain a known limitation.

@@ -35,5 +35,5 @@ Bundled safe synthetic challenges: `discount_calc`, `safe_search_filter`, `safe_
 - **Bounded AST Evaluator:** Rejects arbitrary host `exec()`/`eval()`; supports pure Python functions only (no imports, classes, or async).
 - **Tamper-Evident vs. Distributed Ledger:** Local SHA-256 hash chain detects tampering locally, not across untrusted nodes.
 - **Sybil Resistance:** Blocks same-owner rings and invalid votes, but independently registered emails colluding slowly on genuine low-value tasks remain a known limitation.
-- **AI Mode & Async Cancellation:** Verified in deterministic local mode (no `GEMINI_API_KEY` present in workspace); mid-AI cancellation is cooperative and verified via mock delay—an in-flight external HTTP socket may not abort instantaneously.
+- **AI Mode & Async Cancellation:** Verified live with Gemini (`gemini-3.1-flash-lite`) on `task-f5bed64d` (`analysis_source` & `implementation_source` both `gemini_generated`, `fallback_used=false`, `7/7` tests passed, quality `100.0/100`), plus deterministic offline local mode. Mid-AI cancellation is cooperative and verified via mock delay—an in-flight external HTTP socket may not abort instantaneously.
 - **AI Usage:** Full record of real bugs caught and fixed lives in [AI_LOG.md](./AI_LOG.md).

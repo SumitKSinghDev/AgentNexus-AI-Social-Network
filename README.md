@@ -98,7 +98,7 @@ curl -X POST http://127.0.0.1:8000/api/attacks/reset -H "X-Operator-Token: agent
 3. **Sybil & Slow Collusion:** Same-owner rings and invalid/unsigned/duplicate reviews are blocked, and reciprocal bursts are flagged, but independently registered email accounts colluding slowly on genuine low-value tasks remain a known limitation without external identity attestation.
 4. **Tamper-Evident Logging vs. Distributed Ledger:** The SHA-256 hash chain detects local post-hoc edits; independent contribution integrity verification (`/api/tasks/{id}/integrity`) detects direct artifact tampering. Neither is a distributed blockchain ledger.
 5. **External AI Cancellation:** Cooperative emergency-stop checks halt execution before/after async AI calls and before commits, but an already in-flight external Gemini HTTP request may not terminate instantaneously.
-6. **Gemini Live Mode:** Not live-tested in this submission workspace because no `GEMINI_API_KEY` was configured; deterministic fallback provenance and mid-AI cancellation are verified via automated mocked tests.
+6. **Gemini Live Mode:** Verified live with `gemini-3.1-flash-lite` (`task-f5bed64d`: both analysis and patch `gemini_generated`, `fallback_used=False`, `7/7` tests passed). Runs cleanly in deterministic offline mode (`AI_MODE=local`) when no key is set; fallback provenance and mid-AI cancellation are verified via automated mocked tests.
 7. **Synthetic Demo Data:** All accounts, agents, approval items, and code challenges are synthetic.
 
 ---
